@@ -1,0 +1,477 @@
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    width: 100%;
+    background: rgb(15, 54, 96);
+    padding: 40px 20px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2rem;
+    margin-top: 5px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.tour {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.tour:hover {
+    transform: scale(1.05);
+}
+
+.tour img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.tour:hover img {
+    transform: scale(1.1);
+}
+
+.tour-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.tour-info h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.tour-info p {
+    font-size: 1rem;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.tour-info button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: #fff;
+    background-color: #4facfe;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.tour-info button:hover {
+    background-color: #00f2fe;
+}
+
+/* Estilos responsivos */
+@media (min-width: 768px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Reset de estilos y fuente */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Estilos del menú de navegación */
+nav {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8); /* Fondo oscuro con transparencia */
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px); /* Efecto de desenfoque */
+}
+
+nav .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Estilos de enlaces en el menú */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-links a:hover {
+    
+    color: #bbbbbb;
+}
+
+/* Icono de menú hamburguesa */
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    height: 40px;
+}
+
+.menu-icon span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+/* Animación del icono de hamburguesa al abrir/cerrar */
+.menu-icon.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-icon.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-icon.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Estilos responsive para el menú */
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        top: 60px;
+        right: 0;
+        background: rgba(34, 34, 34, 0.9); /* Fondo transparente para el menú móvil */
+        flex-direction: column;
+        width: 100%;
+        max-width: 250px;
+        text-align: left;
+        display: none;
+        padding: 20px;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .nav-links.active {
+        display: flex;
+        transform: translateX(0); /* Desliza el menú desde la derecha */
+    }
+
+    .nav-links li {
+        padding: 15px 0;
+    }
+
+    .menu-icon {
+        display: flex;
+    }
+}
+
+/* Espacio adicional para evitar que el contenido quede detrás del menú fijo */
+header, .container {
+    margin-top: 80px;
+}
+
+
+
+#carrusel-contenido {
+    position: relative;
+    max-width: 650px; /* Ajusta el tamaño máximo del carrusel */
+    margin: 0 auto; /* Centra el carrusel en la pantalla */
+    overflow: hidden;
+    border-radius: 10px;
+    top: 50px;
+}
+
+#carrusel-caja {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.carrusel-elemento {
+    min-width: 100%; /* Una imagen a la vez en el carrusel */
+    box-sizing: border-box;
+}
+
+.imagen-carrusel {
+    width: 100%; /* Haz que la imagen ocupe el 100% del elemento, pero dentro del tamaño limitado */
+    height: auto;
+    border-radius: 10px;
+}
+
+.carrusel-boton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 24px;
+    border-radius: 5px;
+}
+
+#prev {
+    left: 10px;
+}
+
+#next {
+    right: 10px;
+}
+
+.carrusel-boton:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+
+footer {
+    background-color: #3c3c3c;
+    color: #fff;
+    padding: 2rem 0;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
+    gap: 2rem;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 220px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: rgb(255, 255, 255);
+}
+
+.footer-section p, 
+.footer-section ul,
+.footer-section a {
+    color: #ddd;
+    font-size: 0.9rem;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section ul li a {
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: rgb(104, 104, 104);
+}
+
+/* Redes Sociales */
+.social-icons a {
+    color: #ddd;
+    margin-right: 10px;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: rgb(15, 54, 96);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .footer-section {
+        text-align: center;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Estilos del ícono del carrito */
+.cart-icon {
+    cursor: pointer;
+    font-size: 1.5em;
+    position: relative;
+    margin-left: 20px;
+}
+
+#cart-count {
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.8em;
+    position: absolute;
+    top: 0;
+    right: -10px;
+}
+
+/* Estilos del modal del carrito */
+.cart-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.cart-content {
+    background: #fff;
+    width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    position: relative;
+}
+
+/* Estilo de los elementos de la lista */
+#cart-items {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+#cart-items li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+#cart-items li:last-child {
+    border-bottom: none;
+}
+
+#cart-items li span {
+    font-weight: bold;
+}
+
+/* Botón de eliminar */
+#cart-items button {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#cart-items button:hover {
+    background-color: #ff1a1a;
+}
+
+/* Total */
+#cart-total {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Botón de cerrar */
+.cart-content button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+.cart-content button:hover {
+    background-color: #0056b3;
+}

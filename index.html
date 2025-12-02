@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explora el Mundo - Tours de Viajes</title>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="estilos.css">
+   
+</head>
+<body>
+
+    <nav>
+        <div class="logo">EcuaTours</div>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div> <!-- Icono de menú hamburguesa -->
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="#paquetes">Paquetes</a></li>
+            <li><a href="#footer">Contactos</a></li>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span>
+                <ul id="cart-items"></ul>
+            </div>
+            
+        </ul>
+    </nav>
+    <header>
+        <h1>Explora el Ecuador con Nuestros Tours</h1>
+        <p>¡Vive experiencias inolvidables en los destinos más impresionantes del mundo!</p>
+    </header>
+
+    <div id="carrusel-contenido">
+        <div id="carrusel-caja">
+            <div class="carrusel-elemento">
+                <img class="imagen-carrusel" src="img/slider1.jpg" alt="Slide 1">
+            </div>
+            <div class="carrusel-elemento">
+                <img class="imagen-carrusel" src="img/slider2.webp" alt="Slide 2">
+            </div>
+            <div class="carrusel-elemento">
+                <img class="imagen-carrusel" src="img/baños.webp" alt="Slide 3">
+            </div>
+            <div class="carrusel-elemento">
+                <img class="imagen-carrusel" src="img/slider4.webp" alt="Slide 4">
+            </div>
+            <div class="carrusel-elemento">
+                <img class="imagen-carrusel" src="img/baños.webp" alt="Slide 5">
+            </div>
+        </div>
+        <!-- Controles -->
+        <button id="prev" class="carrusel-boton">&#10094;</button>
+        <button id="next" class="carrusel-boton">&#10095;</button>
+    </div>
+      
+
+
+
+    <div class="container">
+        <!-- Tour 1 -->
+        <div class="tour" id="paquetes">
+            <img src="img/chimborazo.webp" alt="Imagen del destino 1">
+            <div class="tour-info">
+                <h2>Tour al Chimborazo</h2>
+                <p>Disfruta de una aventura en el Chimborazo con vistas panorámicas y actividades emocionantes.</p>
+                <button onclick="addToCart('Tour al Chimborazo', 45)">Reservar Ahora $45</button>
+            </div>
+        </div>
+        <!-- Tour 2 -->
+        <div class="tour">
+            <img src="img/baños.webp" alt="Imagen del destino 2">
+            <div class="tour-info">
+                <h2>Baños de Agua Santa</h2>
+                <p>Descubre las maravillas de Ecuador con nuestros emocionantes tours, diseñados para brindarte experiencias inolvidables.</p>
+                <button onclick="addToCart('Baños de Agua Santa', 55)">Reservar Ahora $55</button>
+            </div>
+        </div>
+        <!-- Tour 3 -->
+        <div class="tour">
+            <img src="img/cotopaxi.webp" alt="Imagen del destino 3">
+            <div class="tour-info">
+                <h2>Cotopaxi</h2>
+                <p>Explora el impresionante Cotopaxi, uno de los volcanes más altos del mundo. Este tour te llevará a través de paisajes únicos, donde podrás disfrutar de actividades al aire libre.</p>
+                <button onclick="addToCart('Cotopaxi', 50)">Reservar Ahora $50</button>
+            </div>
+        </div>
+
+        <!-- Tour 4 -->
+        <div class="tour">
+            <img src="img/cuenca.webp" alt="Imagen del destino 3">
+            <div class="tour-info">
+                <h2>Cuenca</h2>
+                <p>Sumérgete en la rica historia y cultura de Cuenca. Con su arquitectura colonial y vibrante vida cultural, este destino te ofrecerá una experiencia inolvidable. </p>
+                <button onclick="addToCart('Cuenca', 48)">Reservar Ahora $48</button>
+            </div>
+        </div>
+
+        <!-- Tour 5 -->
+        <div class="tour">
+            <img src="img/frailes.webp" alt="Imagen del destino 3">
+            <div class="tour-info">
+                <h2>Playa Los Frailes</h2>
+                <p>Descubre la belleza de Playa Los Frailes. Este destino es conocido por sus playas de arena blanca y aguas cristalinas, ideales para relajarse y disfrutar del sol.</p>
+                <button onclick="addToCart('Playa Los Frailes', 60)">Reservar Ahora $60</button>
+            </div>
+        </div>
+
+        <!-- Tour 6 -->
+        <div class="tour">
+            <img src="img/galapagos.webp" alt="Imagen del destino 3">
+            <div class="tour-info">
+                <h2>Galapagos</h2>
+                <p>Adéntrate en el paraíso natural de Galápagos. Este archipiélago único te ofrece la oportunidad de ver especies que no encontrarás en ningún otro lugar del mundo. </p>
+                <button onclick="addToCart('Galapagos', 500)">Reservar Ahora $500</button>
+            </div>
+        </div>
+
+        <!-- Tour 7 -->
+        <div class="tour">
+            <img src="img/laguna.webp" alt="Imagen del destino 3">
+            <div class="tour-info">
+                <h2>Tour Lagunas</h2>
+                <p>Embárcate en un tour por las hermosas lagunas de Ecuador. Este recorrido te llevará a través de paisajes impresionantes, donde la naturaleza y la tranquilidad se encuentran.</p>
+                <button onclick="addToCart('Tour Lagunas', 70)">Reservar Ahora $70</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <script src="script.js"></script>
+    <footer id="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>EcuaTours</h3>
+                <p>Explora Ecuador con los mejores paquetes turísticos. Experiencias inolvidables para todos los viajeros.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="#paquetes">Paquetes</a></li>
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Guayaquil, Ecuador</p>
+                <li><a href="http://wa.me/593963295390"> +593 985 748 7889</a></li>
+                <p><i class="fas fa-envelope"></i> info@ecuatours.com</p>
+            </div>
+            
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 EcuaTours. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <h2>Carrito de Compras</h2>
+            <ul id="cart-items"></ul>
+            <p>Total: $<span id="cart-total">0.00</span></p>
+            <button onclick="closeCart()">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    
+
+</body>
+</html>
